@@ -15,6 +15,36 @@ const strengths = [
   { icon: Waves, tag: 'THINK', title: 'Interdisciplinary Thinking', text: 'I look for meaningful questions at the intersection of cognitive psychology, artificial intelligence, and neuroscience.' },
 ]
 
+const researchProjects = [
+  {
+    id: 'neuropixels',
+    title: 'Neural Decoding from Neuropixels Recordings',
+    institution: 'Peking University',
+    advisor: 'Xiyuan Tang',
+    description: 'Decoding visual stimuli from neural population activity in the Allen Institute Visual Coding Neuropixels dataset.',
+    contributions: [
+      'Built the pipeline from trial alignment and spike preprocessing to spike-count features and shrinkage LDA classifiers.',
+      'Achieved approximately 76% accuracy across 119 natural-scene classes under cross-subject evaluation on held-out mice.',
+      'Explored spike/LFP fusion and alternative LFP representations to assess their decoding limitations.',
+    ],
+    image: '/assets/research-neuropixels.png',
+    imageAlt: 'Allen Institute diagram of Neuropixels spike and local field potential processing',
+    imageSource: 'https://allensdk.readthedocs.io/en/latest/visual_coding_neuropixels.html',
+  },
+  {
+    id: 'eegagent',
+    title: 'EEGAgent',
+    subtitle: 'Agent-driven Design of Compact EEG Decoders',
+    institution: 'Tsinghua University',
+    advisor: 'Lu Mi',
+    description: 'Contributing to an LLM-driven agent that designs and iteratively revises compact EEG decoders for cross-session and cross-subject generalization.',
+    contributions: [
+      'Investigated Bayesian Surprise and diversity-aware rewards to balance exploration with decoding performance.',
+      'Adapted and evaluated EvoDiverse-inspired strategies for architectural diversity in model search.',
+    ],
+  },
+]
+
 const funFacts = [
   { icon: Heart, label: 'POP ON REPEAT', text: 'A devoted Ariana Grande fan, with Mariah Carey, Britney Spears, and other pop icons always in the rotation.' },
   { icon: Smile, label: 'STILL LEARNING THE GAME', text: 'I love playing volleyball—even if there is still plenty of room to improve.' },
@@ -154,7 +184,7 @@ function App() {
         <nav className="nav shell">
           <a className="brand" href="#home">CZH <span>|</span> PKU</a>
           <div className="nav-links">
-            <a href="#about">ABOUT</a><a href="#notes">NOTES</a><a href="#blog">BLOG</a><a href="#strengths">STRENGTHS</a>
+            <a href="#about">ABOUT</a><a href="#research">RESEARCH</a><a href="#notes">NOTES</a><a href="#blog">BLOG</a><a href="#strengths">STRENGTHS</a>
             <button className={`music-toggle${isMusicPlaying ? ' is-playing' : ''}`} type="button" onClick={toggleMusic} aria-pressed={isMusicPlaying} aria-label={isMusicPlaying ? 'Pause background music' : 'Play background music'}>
               MUSIC <span className="music-status" aria-hidden="true" />
             </button>
@@ -204,10 +234,52 @@ function App() {
         </div>
       </section>
 
+      <section className="research section" id="research" aria-labelledby="research-title">
+        <div className="shell">
+          <div className="section-head research-head">
+            <div>
+              <div className="section-label"><span>02</span> RESEARCH</div>
+              <h2 id="research-title">Learning from the brain.<br /><i>Building for intelligence.</i></h2>
+            </div>
+          </div>
+          <div className="research-grid">
+            {researchProjects.map((project) => (
+              <article className={`research-card research-${project.id}`} key={project.id} aria-labelledby={`research-${project.id}-title`}>
+                <figure className="research-figure">
+                  {project.image ? (
+                    <>
+                      <a className="research-image-link" href={project.image} target="_blank" rel="noreferrer" aria-label="View the full Neuropixels illustration">
+                        <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+                      </a>
+                      <figcaption>
+                        <a href={project.imageSource} target="_blank" rel="noreferrer">Illustration · Allen Institute</a>
+                      </figcaption>
+                    </>
+                  ) : (
+                    <div className="research-figure-placeholder">
+                      <span>EEGAgent</span>
+                      <p>Project figure to come</p>
+                    </div>
+                  )}
+                </figure>
+                <div className="research-copy">
+                  <p className="research-institution">{project.institution}</p>
+                  <h3 id={`research-${project.id}-title`}>{project.title}</h3>
+                  {project.subtitle && <p className="research-subtitle">{project.subtitle}</p>}
+                  <p className="research-role">Undergraduate Researcher · Since summer 2026<br />Advisor: {project.advisor}</p>
+                  <p className="research-description">{project.description}</p>
+                  <ul>{project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}</ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="notes section" id="notes">
         <div className="shell">
           <div className="section-head">
-            <div><div className="section-label"><span>02</span> SELECTED NOTES</div><h2>A record of how I learn—<br />one course, one idea at a time.</h2></div>
+            <div><div className="section-label"><span>03</span> SELECTED NOTES</div><h2>A record of how I learn—<br />one course, one idea at a time.</h2></div>
             <p>Key concepts, derivations, and reflections from my courses.<br />Course cards serve as the first collection of entries.</p>
           </div>
           <div className="note-grid">
@@ -226,7 +298,7 @@ function App() {
 
       <section className="blog section shell" id="blog">
         <div className="section-head blog-head">
-          <div><div className="section-label"><span>03</span> FROM THE BLOG</div><h2>Ideas in progress,<br /><i>made visible.</i></h2></div>
+          <div><div className="section-label"><span>04</span> FROM THE BLOG</div><h2>Ideas in progress,<br /><i>made visible.</i></h2></div>
           <p>Essays on intelligence, neural signals, learning, and the questions I want to keep following.</p>
         </div>
         <div className="blog-grid">
@@ -245,7 +317,7 @@ function App() {
 
       <div className="section-divider shell" aria-hidden="true" />
       <section className="strengths section shell" id="strengths">
-        <div className="section-label"><span>04</span> WHAT I BRING</div>
+        <div className="section-label"><span>05</span> WHAT I BRING</div>
         <div className="strength-grid">
           {strengths.map(({ icon: Icon, tag, title, text }, i) => <article className="strength-card" key={title}>
             <div className="strength-icon"><Icon /></div><span>0{i + 1} / {tag}</span><h3>{title}</h3><p>{text}</p>
