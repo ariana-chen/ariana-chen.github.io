@@ -21,27 +21,17 @@ const researchProjects = [
     title: 'Neural Decoding from Neuropixels Recordings',
     institution: 'Peking University',
     advisor: 'Xiyuan Tang',
-    description: 'Decoding visual stimuli from neural population activity in the Allen Institute Visual Coding Neuropixels dataset.',
-    contributions: [
-      'Built the pipeline from trial alignment and spike preprocessing to spike-count features and shrinkage LDA classifiers.',
-      'Achieved approximately 76% accuracy across 119 natural-scene classes under cross-subject evaluation on held-out mice.',
-      'Explored spike/LFP fusion and alternative LFP representations to assess their decoding limitations.',
-    ],
+    description: 'Built a visual-stimulus decoding pipeline using the Allen Institute Visual Coding Neuropixels dataset, from trial alignment and spike preprocessing to spike-count features and shrinkage LDA classifiers. Achieved approximately 76% accuracy across 119 natural-scene classes under cross-subject evaluation on held-out mice, and investigated the limitations of spike/LFP fusion and alternative LFP representations.',
     image: '/assets/research-neuropixels.png',
     imageAlt: 'Allen Institute diagram of Neuropixels spike and local field potential processing',
     imageSource: 'https://allensdk.readthedocs.io/en/latest/visual_coding_neuropixels.html',
   },
   {
     id: 'eegagent',
-    title: 'EEGAgent',
-    subtitle: 'Agent-driven Design of Compact EEG Decoders',
+    title: 'EEGAgent: Agent-driven Design of Compact EEG Decoders',
     institution: 'Tsinghua University',
     advisor: 'Lu Mi',
-    description: 'Contributing to an LLM-driven agent that designs and iteratively revises compact EEG decoders for cross-session and cross-subject generalization.',
-    contributions: [
-      'Investigated Bayesian Surprise and diversity-aware rewards to balance exploration with decoding performance.',
-      'Adapted and evaluated EvoDiverse-inspired strategies for architectural diversity in model search.',
-    ],
+    description: 'Contributing to an LLM-driven agent for designing and iteratively revising compact EEG decoders for cross-session and cross-subject generalization. Investigated Bayesian Surprise and diversity-aware rewards for model search, and adapted EvoDiverse-inspired strategies to balance architectural exploration with decoding performance.',
   },
 ]
 
@@ -238,8 +228,8 @@ function App() {
         <div className="shell">
           <div className="section-head research-head">
             <div>
-              <div className="section-label"><span>02</span> RESEARCH</div>
-              <h2 id="research-title">Learning from the brain.<br /><i>Building for intelligence.</i></h2>
+              <div className="section-label"><span>02</span> SELECTED WORK</div>
+              <h2 id="research-title">Research</h2>
             </div>
           </div>
           <div className="research-grid">
@@ -263,12 +253,10 @@ function App() {
                   )}
                 </figure>
                 <div className="research-copy">
-                  <p className="research-institution">{project.institution}</p>
                   <h3 id={`research-${project.id}-title`}>{project.title}</h3>
-                  {project.subtitle && <p className="research-subtitle">{project.subtitle}</p>}
-                  <p className="research-role">Undergraduate Researcher · Since summer 2026<br />Advisor: {project.advisor}</p>
+                  <p className="research-role">Undergraduate Researcher · {project.institution}</p>
+                  <p className="research-advisor">Advisor: {project.advisor} · Since summer 2026</p>
                   <p className="research-description">{project.description}</p>
-                  <ul>{project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}</ul>
                 </div>
               </article>
             ))}
