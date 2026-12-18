@@ -20,6 +20,8 @@ const researchProjects = [
     id: 'neuropixels',
     title: 'Neural Decoding from Neuropixels Recordings',
     institution: 'Peking University',
+    role: 'Undergraduate Researcher',
+    period: 'Since summer 2026',
     advisor: 'Xiyuan Tang',
     description: 'Built a visual-stimulus decoding pipeline using the Allen Institute Visual Coding Neuropixels dataset, from trial alignment and spike preprocessing to spike-count features and shrinkage LDA classifiers. Achieved approximately 76% accuracy across 119 natural-scene classes under cross-subject evaluation on held-out mice, and investigated the limitations of spike/LFP fusion and alternative LFP representations.',
     image: '/assets/research-neuropixels.png',
@@ -30,8 +32,21 @@ const researchProjects = [
     id: 'eegagent',
     title: 'EEGAgent: Agent-driven Design of Compact EEG Decoders',
     institution: 'Tsinghua University',
+    role: 'Undergraduate Researcher',
+    period: 'Since summer 2026',
+    figureLabel: 'EEGAgent',
     advisor: 'Lu Mi',
     description: 'Contributing to an LLM-driven agent for designing and iteratively revising compact EEG decoders for cross-session and cross-subject generalization. Investigated Bayesian Surprise and diversity-aware rewards for model search, and adapted EvoDiverse-inspired strategies to balance architectural exploration with decoding performance.',
+  },
+  {
+    id: 'auto-curriculum',
+    title: 'Auto-Curriculum（MC²）：面向低资源语言的自动课程学习',
+    institution: '《人工智能的认知边界》',
+    role: 'Course project',
+    advisor: 'Yixin Zhu',
+    figureLabel: 'MC²',
+    language: 'zh-CN',
+    description: '探索大语言模型如何在有限标注预算下，通过自适应选样、语言知识笔记与覆盖驱动的示例检索，提高低资源语言分析能力，无需更新模型参数。在涵盖现代低资源语言与古代文字的六语言、三模型评测中，使用 800 条标注样本和每题 5 条参考，方法的综合得分较随机选样加基础笔记提升 **5.72 分**；固定参考示例及顺序后，仍提升 **3.33 分**，体现了知识组织与推理流程的价值。',
   },
 ]
 
@@ -234,7 +249,7 @@ function App() {
           </div>
           <div className="research-grid">
             {researchProjects.map((project) => (
-              <article className={`research-card research-${project.id}`} key={project.id} aria-labelledby={`research-${project.id}-title`}>
+              <article className={`research-card research-${project.id}`} key={project.id} aria-labelledby={`research-${project.id}-title`} lang={project.language}>
                 <figure className="research-figure">
                   {project.image ? (
                     <>
@@ -247,16 +262,16 @@ function App() {
                     </>
                   ) : (
                     <div className="research-figure-placeholder">
-                      <span>EEGAgent</span>
+                      <span>{project.figureLabel}</span>
                       <p>Project figure to come</p>
                     </div>
                   )}
                 </figure>
                 <div className="research-copy">
                   <h3 id={`research-${project.id}-title`}>{project.title}</h3>
-                  <p className="research-role">Undergraduate Researcher · {project.institution}</p>
-                  <p className="research-advisor">Advisor: {project.advisor} · Since summer 2026</p>
-                  <p className="research-description">{project.description}</p>
+                  <p className="research-role">{project.role} · {project.institution}</p>
+                  <p className="research-advisor">Advisor: {project.advisor}{project.period && ` · ${project.period}`}</p>
+                  <p className="research-description">{formatInline(project.description)}</p>
                 </div>
               </article>
             ))}
