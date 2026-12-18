@@ -46,6 +46,8 @@ const researchProjects = [
     advisor: 'Yixin Zhu',
     figureLabel: 'MC²',
     language: 'en',
+    image: '/assets/research-mc2.webp',
+    imageAlt: 'MC² framework with metacognitive curriculum selection, spaced review, a source-linked notebook, and uncertainty-guided retrieval',
     description: 'Exploring how large language models can improve low-resource language analysis under a limited annotation budget through adaptive sample selection, linguistic knowledge notes, and coverage-driven exemplar retrieval, without updating model parameters. Evaluated across six languages spanning modern low-resource languages and ancient scripts, and three models, the method uses 800 annotated examples and five references per question to improve the aggregate score by **5.72 points** over random sampling with basic notes. With reference examples and their order held fixed, it still achieves a **3.33-point gain**, highlighting the value of knowledge organization and the reasoning workflow.',
   },
 ]
@@ -253,12 +255,12 @@ function App() {
                 <figure className="research-figure">
                   {project.image ? (
                     <>
-                      <a className="research-image-link" href={project.image} target="_blank" rel="noreferrer" aria-label="View the full Neuropixels illustration">
+                      <a className="research-image-link" href={project.image} target="_blank" rel="noreferrer" aria-label={`View full figure for ${project.title}`}>
                         <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
                       </a>
-                      <figcaption>
+                      {project.imageSource && <figcaption>
                         <a href={project.imageSource} target="_blank" rel="noreferrer">Illustration · Allen Institute</a>
-                      </figcaption>
+                      </figcaption>}
                     </>
                   ) : (
                     <div className="research-figure-placeholder">
