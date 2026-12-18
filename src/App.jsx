@@ -40,13 +40,13 @@ const researchProjects = [
   },
   {
     id: 'auto-curriculum',
-    title: 'Auto-Curriculum（MC²）：面向低资源语言的自动课程学习',
-    institution: '《人工智能的认知边界》',
+    title: 'Auto-Curriculum (MC²): Automatic Curriculum Learning for Low-Resource Languages',
+    institution: 'The Cognitive Boundaries of Artificial Intelligence',
     role: 'Course project',
     advisor: 'Yixin Zhu',
     figureLabel: 'MC²',
-    language: 'zh-CN',
-    description: '探索大语言模型如何在有限标注预算下，通过自适应选样、语言知识笔记与覆盖驱动的示例检索，提高低资源语言分析能力，无需更新模型参数。在涵盖现代低资源语言与古代文字的六语言、三模型评测中，使用 800 条标注样本和每题 5 条参考，方法的综合得分较随机选样加基础笔记提升 **5.72 分**；固定参考示例及顺序后，仍提升 **3.33 分**，体现了知识组织与推理流程的价值。',
+    language: 'en',
+    description: 'Exploring how large language models can improve low-resource language analysis under a limited annotation budget through adaptive sample selection, linguistic knowledge notes, and coverage-driven exemplar retrieval, without updating model parameters. Evaluated across six languages spanning modern low-resource languages and ancient scripts, and three models, the method uses 800 annotated examples and five references per question to improve the aggregate score by **5.72 points** over random sampling with basic notes. With reference examples and their order held fixed, it still achieves a **3.33-point gain**, highlighting the value of knowledge organization and the reasoning workflow.',
   },
 ]
 
