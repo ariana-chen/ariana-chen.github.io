@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownRight, ArrowLeft, ArrowUpRight, AtSign, BrainCircuit, Cat, Clock3, Code2, Heart, MapPin, Music2, Smile, Sparkles, Waves } from 'lucide-react'
+import { ArrowDownRight, ArrowLeft, ArrowUpRight, AtSign, BrainCircuit, Cat, Clock3, Code2, Heart, MapPin, Music2, RotateCw, Smile, Sparkles, Waves } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 
 const notes = [
@@ -7,8 +7,10 @@ const notes = [
   { no: '02', course: 'THE PHYSICAL WORLD', title: 'Physics', meta: 'Mechanics · Electromagnetism · Signals', tone: 'rose', symbol: 'φ', href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/F60072F3CCA94EA38C4F7290B41954DC' },
   {
     no: '03', course: 'COMPUTATION', title: 'CS & AI', meta: 'Algorithms · Machine Learning · Intelligence', tone: 'cocoa', symbol: '</>',
-    href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/1B30D6C340664C2F82D6761592697444',
-    featured: { title: '数据结构与算法 A 复习笔记', href: 'https://e.pkuhub.cn/material/2387' },
+    links: [
+      { source: 'PKUHub', title: '数据结构与算法 A 复习笔记', href: 'https://e.pkuhub.cn/material/2387' },
+      { source: '北大网盘', title: 'CS & AI 笔记合集', href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/1B30D6C340664C2F82D6761592697444' },
+    ],
   },
   { no: '04', course: 'MIND & BEHAVIOR', title: 'Psychology', meta: 'Cognition · Perception · Behavior', tone: 'clay', symbol: 'Ψ' },
 ]
@@ -144,6 +146,70 @@ function BlogArchive() {
     </div>
     <footer className="article-footer"><div className="shell"><p>More stories to come.</p><a href="#blog">BACK TO HOME <ArrowUpRight size={17} /></a></div></footer>
   </main>
+}
+
+function NoteCard({ note }) {
+  const [flipped, setFlipped] = useState(false)
+  const flipButton = useRef(null)
+  const firstLink = useRef(null)
+
+  function flip(showLinks) {
+    setFlipped(showLinks)
+    const target = showLinks ? firstLink : flipButton
+    requestAnimationFrame(() => target.current?.focus({ preventScroll: true }))
+  }
+
+  const header = <div className="note-top"><span>{note.no}</span><span>{note.course}</span></div>
+  const cover = (
+    <article className={`note-card ${note.tone}`} inert={flipped} aria-hidden={flipped}>
+      {header}
+      <div className="note-mark">{note.symbol}</div>
+      <div>
+        <p>{note.meta}</p>
+        <h3>{note.title}</h3>
+        {note.links ? (
+          <button type="button" className="note-collection" ref={flipButton} onClick={() => flip(true)}
+            aria-label={`Flip ${note.title} card to choose notes`} aria-expanded={flipped} aria-controls={`note-links-${note.no}`}>
+            <span className="note-action">FLIP CARD <RotateCw size={16} /></span>
+          </button>
+        ) : note.href ? (
+          <a className="note-collection" href={note.href} target="_blank" rel="noreferrer" aria-label={`Open ${note.title} notes`}>
+            <span className="note-action">OPEN NOTES <ArrowUpRight size={16} /></span>
+          </a>
+        ) : (
+          <span className="note-action">{note.tone === 'more' ? 'STAY TUNED' : 'COMING SOON'} <ArrowUpRight size={16} /></span>
+        )}
+      </div>
+    </article>
+  )
+
+  if (!note.links) return cover
+
+  return (
+    <div className="note-flip" onKeyDown={event => {
+      if (flipped && event.key === 'Escape') flip(false)
+    }}>
+      <div className={`note-faces${flipped ? ' is-flipped' : ''}`}>
+        {cover}
+        <article className={`note-card ${note.tone} note-back`} id={`note-links-${note.no}`} inert={!flipped} aria-hidden={!flipped}>
+          {header}
+          <div>
+            <h3>{note.title}</h3>
+            {note.links.map((link, index) => (
+              <a className="note-option" key={link.href} ref={index === 0 ? firstLink : null}
+                href={link.href} target="_blank" rel="noreferrer" lang="zh-CN">
+                <span><small>{link.source}</small>{link.title}</span>
+                <ArrowUpRight size={18} />
+              </a>
+            ))}
+          </div>
+          <button type="button" className="note-action note-return" onClick={() => flip(false)}>
+            <ArrowLeft size={16} /> BACK
+          </button>
+        </article>
+      </div>
+    </div>
+  )
 }
 
 function App() {
@@ -292,29 +358,7 @@ function App() {
             <p>Key concepts, derivations, and reflections from my courses.<br />Course cards serve as the first collection of entries.</p>
           </div>
           <div className="note-grid">
-            {notes.map((note) => (
-              <article className={`note-card ${note.tone}`} key={note.no}>
-                <div className="note-top"><span>{note.no}</span><span>{note.course}</span></div>
-                <div className="note-mark">{note.symbol}</div>
-                <div>
-                  <p>{note.meta}</p>
-                  <h3>{note.title}</h3>
-                  {note.featured && (
-                    <a className="note-featured" href={note.featured.href} target="_blank" rel="noreferrer">
-                      <span lang="zh-CN">{note.featured.title}</span>
-                      <span>PKUHub <ArrowUpRight size={15} /></span>
-                    </a>
-                  )}
-                  {note.href ? (
-                    <a className="note-collection" href={note.href} target="_blank" rel="noreferrer" aria-label={`Open ${note.title} notes`}>
-                      <span className="note-action">OPEN NOTES <ArrowUpRight size={16} /></span>
-                    </a>
-                  ) : (
-                    <span className="note-action">{note.tone === 'more' ? 'STAY TUNED' : 'COMING SOON'} <ArrowUpRight size={16} /></span>
-                  )}
-                </div>
-              </article>
-            ))}
+            {notes.map(note => <NoteCard note={note} key={note.no} />)}
           </div>
         </div>
       </section>
