@@ -58,7 +58,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #efb394;outline-offset:4p
 @media(max-width:1200px){.note-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.note-grid{grid-template-columns:1fr}}
 .note-action{border-top:1px solid currentColor;padding:18px 0 0;width:100%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.15em;opacity:.75;transition:opacity .28s ease,transform .28s ease}
-.note-collection{display:block}
 .note-card button.note-collection{display:block;padding:0;border:0;opacity:1;transform:none;cursor:pointer;letter-spacing:normal}
 .note-collection::after{content:"";position:absolute;inset:0}
 .note-collection:hover .note-action,.note-collection:focus-visible .note-action{opacity:1;transform:translateX(5px)}
@@ -80,11 +79,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #efb394;outline-offset:4p
 .note-faces.is-flipped{transform:rotateY(180deg)}
 .note-faces>.note-card{grid-area:1/1;transform:rotateY(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .note-faces>.note-back{transform:rotateY(180deg)}
-.note-back.cocoa::before{opacity:.1;filter:grayscale(1) blur(2px)}
-.note-option{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 0;border-top:1px solid rgba(255,255,255,.35);font-size:15px;line-height:1.5}
-.note-option small{display:block;margin-bottom:6px;color:#f4cdb7;font-size:12px;letter-spacing:.08em}
+.note-card.note-back::before{opacity:.1;filter:grayscale(1) blur(2px)}
+.note-back{--note-accent:#f4cdb7;--note-line:rgba(255,255,255,.35)}
+.note-back.sand{--note-accent:#553121;--note-line:rgba(48,31,25,.35)}
+.note-card.rose.note-back{background:#905b50;--note-accent:#ffe4d5}
+.note-card :focus-visible{outline-color:currentColor}
+.note-options{padding:16px 0}
+.note-option,.note-empty{border-top:1px solid var(--note-line);padding:20px 0}
+.note-card .note-empty{margin:0;letter-spacing:.16em;opacity:1}
+.note-option{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;line-height:1.5;text-wrap:balance}
+@media(min-width:1201px) and (max-width:1290px){.note-option{font-size:14px;gap:6px}}
+.note-option small{display:block;margin-bottom:6px;color:var(--note-accent);font-size:12px;letter-spacing:.08em}
+.note-options:has(.note-option:nth-of-type(3)) .note-option{padding:12px 0}
 .note-option svg{flex:none;transition:transform .25s ease}
-.note-option:is(:hover,:focus-visible){color:#f4cdb7}
+.note-option:is(:hover,:focus-visible){color:var(--note-accent)}
 .note-option:is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
 .note-card .note-return{cursor:pointer;min-height:44px}
 .note-card .note-return:hover{transform:translateX(-4px)}

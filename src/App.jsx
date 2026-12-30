@@ -3,16 +3,30 @@ import { ArrowDownRight, ArrowLeft, ArrowUpRight, AtSign, BrainCircuit, Cat, Clo
 import { FaGithub } from 'react-icons/fa'
 
 const notes = [
-  { no: '01', course: 'FOUNDATIONS', title: 'Math', meta: 'Algebra · Calculus · Probability', tone: 'sand', symbol: '∫', href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/6A78130858B54652AB6DF1FFC0ABDC13' },
-  { no: '02', course: 'THE PHYSICAL WORLD', title: 'Physics', meta: 'Mechanics · Electromagnetism · Signals', tone: 'rose', symbol: 'φ', href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/F60072F3CCA94EA38C4F7290B41954DC' },
+  {
+    no: '01', course: 'FOUNDATIONS', title: 'Math', meta: 'Algebra · Calculus · Probability', tone: 'sand', symbol: '∫',
+    links: [
+      { source: '北大网盘', title: 'Math 文件夹', href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/6A78130858B54652AB6DF1FFC0ABDC13' },
+    ],
+  },
+  {
+    no: '02', course: 'THE PHYSICAL WORLD', title: 'Physics', meta: 'Mechanics · Electromagnetism · Signals', tone: 'rose', symbol: 'φ',
+    links: [
+      { source: 'PKUHub', title: '信息科学中的物理学', href: 'https://e.pkuhub.cn/material/1459' },
+    ],
+  },
   {
     no: '03', course: 'COMPUTATION', title: 'CS & AI', meta: 'Algorithms · Machine Learning · Intelligence', tone: 'cocoa', symbol: '</>',
     links: [
       { source: 'PKUHub', title: '数据结构与算法 A 复习笔记', href: 'https://e.pkuhub.cn/material/2387' },
-      { source: '北大网盘', title: 'CS & AI 笔记合集', href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/1B30D6C340664C2F82D6761592697444' },
+      { source: 'PKUHub', title: '人工智能引论', href: 'https://e.pkuhub.cn/material/1534' },
+      { source: 'PKUHub', title: '软件设计实践', href: 'https://e.pkuhub.cn/material/1980' },
     ],
   },
-  { no: '04', course: 'MIND & BEHAVIOR', title: 'Psychology', meta: 'Cognition · Perception · Behavior', tone: 'clay', symbol: 'Ψ' },
+  {
+    no: '04', course: 'MIND & BEHAVIOR', title: 'Psychology', meta: 'Cognition · Perception · Behavior', tone: 'clay', symbol: 'Ψ',
+    links: [],
+  },
 ]
 
 const strengths = [
@@ -151,59 +165,49 @@ function BlogArchive() {
 function NoteCard({ note }) {
   const [flipped, setFlipped] = useState(false)
   const flipButton = useRef(null)
-  const firstLink = useRef(null)
+  const firstBackAction = useRef(null)
+  const hasNotes = note.links.length > 0
 
   function flip(showLinks) {
     setFlipped(showLinks)
-    const target = showLinks ? firstLink : flipButton
+    const target = showLinks ? firstBackAction : flipButton
     requestAnimationFrame(() => target.current?.focus({ preventScroll: true }))
   }
 
   const header = <div className="note-top"><span>{note.no}</span><span>{note.course}</span></div>
-  const cover = (
-    <article className={`note-card ${note.tone}`} inert={flipped} aria-hidden={flipped}>
-      {header}
-      <div className="note-mark">{note.symbol}</div>
-      <div>
-        <p>{note.meta}</p>
-        <h3>{note.title}</h3>
-        {note.links ? (
-          <button type="button" className="note-collection" ref={flipButton} onClick={() => flip(true)}
-            aria-label={`Flip ${note.title} card to choose notes`} aria-expanded={flipped} aria-controls={`note-links-${note.no}`}>
-            <span className="note-action">FLIP CARD <RotateCw size={16} /></span>
-          </button>
-        ) : note.href ? (
-          <a className="note-collection" href={note.href} target="_blank" rel="noreferrer" aria-label={`Open ${note.title} notes`}>
-            <span className="note-action">OPEN NOTES <ArrowUpRight size={16} /></span>
-          </a>
-        ) : (
-          <span className="note-action">{note.tone === 'more' ? 'STAY TUNED' : 'COMING SOON'} <ArrowUpRight size={16} /></span>
-        )}
-      </div>
-    </article>
-  )
-
-  if (!note.links) return cover
 
   return (
     <div className="note-flip" onKeyDown={event => {
       if (flipped && event.key === 'Escape') flip(false)
     }}>
       <div className={`note-faces${flipped ? ' is-flipped' : ''}`}>
-        {cover}
+        <article className={`note-card ${note.tone}`} inert={flipped} aria-hidden={flipped}>
+          {header}
+          <div className="note-mark" aria-hidden="true">{note.symbol}</div>
+          <div>
+            <p>{note.meta}</p>
+            <h3>{note.title}</h3>
+            <button type="button" className="note-collection" ref={flipButton} onClick={() => flip(true)}
+              aria-label={`Flip ${note.title} card`} aria-expanded={flipped} aria-controls={`note-links-${note.no}`}>
+              <span className="note-action">FLIP CARD <RotateCw size={16} /></span>
+            </button>
+          </div>
+        </article>
         <article className={`note-card ${note.tone} note-back`} id={`note-links-${note.no}`} inert={!flipped} aria-hidden={!flipped}>
           {header}
-          <div>
+          <div className="note-options">
             <h3>{note.title}</h3>
+            {!hasNotes && <p className="note-empty" id={`note-empty-${note.no}`}>COMING SOON</p>}
             {note.links.map((link, index) => (
-              <a className="note-option" key={link.href} ref={index === 0 ? firstLink : null}
+              <a className="note-option" key={link.href} ref={index === 0 ? firstBackAction : null}
                 href={link.href} target="_blank" rel="noreferrer" lang="zh-CN">
                 <span><small>{link.source}</small>{link.title}</span>
                 <ArrowUpRight size={18} />
               </a>
             ))}
           </div>
-          <button type="button" className="note-action note-return" onClick={() => flip(false)}>
+          <button type="button" className="note-action note-return" onClick={() => flip(false)}
+            ref={hasNotes ? null : firstBackAction} aria-describedby={hasNotes ? undefined : `note-empty-${note.no}`}>
             <ArrowLeft size={16} /> BACK
           </button>
         </article>
@@ -355,7 +359,7 @@ function App() {
         <div className="shell">
           <div className="section-head">
             <div><div className="section-label"><span>03</span> SELECTED NOTES</div><h2>A record of how I learn—<br />one course, one idea at a time.</h2></div>
-            <p>Key concepts, derivations, and reflections from my courses.<br />Course cards serve as the first collection of entries.</p>
+            <p>Key concepts, derivations, and reflections from my courses.<br />Flip a card to browse the notes.</p>
           </div>
           <div className="note-grid">
             {notes.map(note => <NoteCard note={note} key={note.no} />)}
