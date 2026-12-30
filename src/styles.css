@@ -58,7 +58,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #efb394;outline-offset:4p
 @media(max-width:1200px){.note-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.note-grid{grid-template-columns:1fr}}
 .note-action{border-top:1px solid currentColor;padding:18px 0 0;width:100%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.15em;opacity:.75;transition:opacity .28s ease,transform .28s ease}
-.note-card.linked{cursor:pointer}.note-card.linked:hover .note-action{opacity:1;transform:translateX(5px)}
+/* Keep the collection clickable across the card, behind the individual note link. */
+.note-collection{display:block}
+.note-collection::after{content:"";position:absolute;inset:0}
+.note-collection:hover .note-action,.note-collection:focus-visible .note-action{opacity:1;transform:translateX(5px)}
+.note-card h3:has(+ .note-featured){margin-bottom:6px}
+.note-featured{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;padding:10px 0;margin-bottom:8px;font-size:14px;line-height:1.5}
+.note-featured span:last-child{display:flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.05em;color:#f4cdb7}
+.note-featured:hover span:first-child,.note-featured:focus-visible span:first-child{text-decoration:underline;text-underline-offset:4px}
 
 /* Notes imagery: keep the editorial color blocks, then reveal each subject on hover. */
 .note-card{position:relative;overflow:hidden;isolation:isolate}

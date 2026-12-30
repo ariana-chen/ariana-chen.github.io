@@ -5,7 +5,11 @@ import { FaGithub } from 'react-icons/fa'
 const notes = [
   { no: '01', course: 'FOUNDATIONS', title: 'Math', meta: 'Algebra · Calculus · Probability', tone: 'sand', symbol: '∫', href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/6A78130858B54652AB6DF1FFC0ABDC13' },
   { no: '02', course: 'THE PHYSICAL WORLD', title: 'Physics', meta: 'Mechanics · Electromagnetism · Signals', tone: 'rose', symbol: 'φ', href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/F60072F3CCA94EA38C4F7290B41954DC' },
-  { no: '03', course: 'COMPUTATION', title: 'CS & AI', meta: 'Algorithms · Machine Learning · Intelligence', tone: 'cocoa', symbol: '</>', href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/1B30D6C340664C2F82D6761592697444' },
+  {
+    no: '03', course: 'COMPUTATION', title: 'CS & AI', meta: 'Algorithms · Machine Learning · Intelligence', tone: 'cocoa', symbol: '</>',
+    href: 'https://disk.pku.edu.cn/anyshare/zh-cn/dir/59B956417C004D76A4FF0525D1FC82F7/1B30D6C340664C2F82D6761592697444',
+    featured: { title: '数据结构与算法 A 复习笔记', href: 'https://e.pkuhub.cn/material/2387' },
+  },
   { no: '04', course: 'MIND & BEHAVIOR', title: 'Psychology', meta: 'Cognition · Perception · Behavior', tone: 'clay', symbol: 'Ψ' },
 ]
 
@@ -288,15 +292,29 @@ function App() {
             <p>Key concepts, derivations, and reflections from my courses.<br />Course cards serve as the first collection of entries.</p>
           </div>
           <div className="note-grid">
-            {notes.map((note) => {
-              const Card = note.href ? 'a' : 'article'
-              const linkProps = note.href ? { href: note.href, target: '_blank', rel: 'noreferrer', 'aria-label': `Open ${note.title} notes` } : {}
-              return <Card className={`note-card ${note.tone}${note.href ? ' linked' : ''}`} key={note.no} {...linkProps}>
+            {notes.map((note) => (
+              <article className={`note-card ${note.tone}`} key={note.no}>
                 <div className="note-top"><span>{note.no}</span><span>{note.course}</span></div>
                 <div className="note-mark">{note.symbol}</div>
-                <div><p>{note.meta}</p><h3>{note.title}</h3><span className="note-action">{note.href ? 'OPEN NOTES' : note.tone === 'more' ? 'STAY TUNED' : 'COMING SOON'} <ArrowUpRight size={16} /></span></div>
-              </Card>
-            })}
+                <div>
+                  <p>{note.meta}</p>
+                  <h3>{note.title}</h3>
+                  {note.featured && (
+                    <a className="note-featured" href={note.featured.href} target="_blank" rel="noreferrer">
+                      <span lang="zh-CN">{note.featured.title}</span>
+                      <span>PKUHub <ArrowUpRight size={15} /></span>
+                    </a>
+                  )}
+                  {note.href ? (
+                    <a className="note-collection" href={note.href} target="_blank" rel="noreferrer" aria-label={`Open ${note.title} notes`}>
+                      <span className="note-action">OPEN NOTES <ArrowUpRight size={16} /></span>
+                    </a>
+                  ) : (
+                    <span className="note-action">{note.tone === 'more' ? 'STAY TUNED' : 'COMING SOON'} <ArrowUpRight size={16} /></span>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
